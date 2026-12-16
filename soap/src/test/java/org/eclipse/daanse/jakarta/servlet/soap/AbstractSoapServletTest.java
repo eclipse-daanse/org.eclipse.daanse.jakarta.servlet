@@ -13,9 +13,11 @@
 */
 package org.eclipse.daanse.jakarta.servlet.soap;
 
+import org.junit.jupiter.api.Test;
+
 class AbstractSoapServletTest {
 
-    @org.junit.jupiter.api.Test
+    @Test
     void toBeDefinedTest() throws Exception {
 
     }

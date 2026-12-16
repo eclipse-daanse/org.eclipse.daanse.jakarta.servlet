@@ -15,10 +15,15 @@ package org.eclipse.daanse.jakarta.servlet.filter.cors.impl;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.security.Principal;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import org.eclipse.daanse.jakarta.servlet.filter.cors.api.Constants;
@@ -26,12 +31,23 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import jakarta.servlet.AsyncContext;
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.FilterChain;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletConnection;
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpUpgradeHandler;
+import jakarta.servlet.http.Part;
 
 /**
  * Integration tests for CORS filter using mock implementations to test real CORS scenarios without
@@ -409,8 +425,8 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public jakarta.servlet.http.Cookie[] getCookies() {
-            return new jakarta.servlet.http.Cookie[0];
+        public Cookie[] getCookies() {
+            return new Cookie[0];
         }
 
         @Override
@@ -464,7 +480,7 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public java.security.Principal getUserPrincipal() {
+        public Principal getUserPrincipal() {
             return null;
         }
 
@@ -484,12 +500,12 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public jakarta.servlet.http.HttpSession getSession(boolean create) {
+        public HttpSession getSession(boolean create) {
             return null;
         }
 
         @Override
-        public jakarta.servlet.http.HttpSession getSession() {
+        public HttpSession getSession() {
             return null;
         }
 
@@ -527,17 +543,17 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public java.util.Collection<jakarta.servlet.http.Part> getParts() {
+        public Collection<Part> getParts() {
             return Collections.emptyList();
         }
 
         @Override
-        public jakarta.servlet.http.Part getPart(String name) {
+        public Part getPart(String name) {
             return null;
         }
 
         @Override
-        public <T extends jakarta.servlet.http.HttpUpgradeHandler> T upgrade(Class<T> httpUpgradeHandlerClass) {
+        public <T extends HttpUpgradeHandler> T upgrade(Class<T> httpUpgradeHandlerClass) {
             return null;
         }
 
@@ -576,7 +592,7 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public jakarta.servlet.ServletInputStream getInputStream() {
+        public ServletInputStream getInputStream() {
             return null;
         }
 
@@ -621,7 +637,7 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public java.io.BufferedReader getReader() {
+        public BufferedReader getReader() {
             return null;
         }
 
@@ -644,13 +660,13 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public java.util.Locale getLocale() {
-            return java.util.Locale.getDefault();
+        public Locale getLocale() {
+            return Locale.getDefault();
         }
 
         @Override
-        public Enumeration<java.util.Locale> getLocales() {
-            return Collections.enumeration(Collections.singletonList(java.util.Locale.getDefault()));
+        public Enumeration<Locale> getLocales() {
+            return Collections.enumeration(Collections.singletonList(Locale.getDefault()));
         }
 
         @Override
@@ -659,7 +675,7 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public jakarta.servlet.RequestDispatcher getRequestDispatcher(String path) {
+        public RequestDispatcher getRequestDispatcher(String path) {
             return null;
         }
 
@@ -684,17 +700,17 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public jakarta.servlet.ServletContext getServletContext() {
+        public ServletContext getServletContext() {
             return null;
         }
 
         @Override
-        public jakarta.servlet.AsyncContext startAsync() {
+        public AsyncContext startAsync() {
             return null;
         }
 
         @Override
-        public jakarta.servlet.AsyncContext startAsync(ServletRequest servletRequest, ServletResponse servletResponse) {
+        public AsyncContext startAsync(ServletRequest servletRequest, ServletResponse servletResponse) {
             return null;
         }
 
@@ -709,13 +725,13 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public jakarta.servlet.AsyncContext getAsyncContext() {
+        public AsyncContext getAsyncContext() {
             return null;
         }
 
         @Override
-        public jakarta.servlet.DispatcherType getDispatcherType() {
-            return jakarta.servlet.DispatcherType.REQUEST;
+        public DispatcherType getDispatcherType() {
+            return DispatcherType.REQUEST;
         }
 
         @Override
@@ -729,7 +745,7 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public jakarta.servlet.ServletConnection getServletConnection() {
+        public ServletConnection getServletConnection() {
             return null;
         }
     }
@@ -765,7 +781,7 @@ class CorsFilterIntegrationTest {
 
         // Minimal implementations for unused methods
         @Override
-        public void addCookie(jakarta.servlet.http.Cookie cookie) {
+        public void addCookie(Cookie cookie) {
         }
 
         @Override
@@ -812,12 +828,12 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public java.util.Collection<String> getHeaders(String name) {
+        public Collection<String> getHeaders(String name) {
             return Collections.emptyList();
         }
 
         @Override
-        public java.util.Collection<String> getHeaderNames() {
+        public Collection<String> getHeaderNames() {
             return headers.keySet();
         }
 
@@ -832,12 +848,12 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public jakarta.servlet.ServletOutputStream getOutputStream() {
+        public ServletOutputStream getOutputStream() {
             return null;
         }
 
         @Override
-        public java.io.PrintWriter getWriter() {
+        public PrintWriter getWriter() {
             return null;
         }
 
@@ -884,12 +900,12 @@ class CorsFilterIntegrationTest {
         }
 
         @Override
-        public void setLocale(java.util.Locale loc) {
+        public void setLocale(Locale loc) {
         }
 
         @Override
-        public java.util.Locale getLocale() {
-            return java.util.Locale.getDefault();
+        public Locale getLocale() {
+            return Locale.getDefault();
         }
     }
 
